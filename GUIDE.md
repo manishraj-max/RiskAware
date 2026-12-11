@@ -149,7 +149,7 @@ Read them in this order.
 ### `.github/workflows/ci.yml`
 - **What:** GitHub runs the tests and the Docker build on every push (**CI**).
 - **Why:** a broken change is caught before anyone uses it.
-- **Not run yet:** the code is not on GitHub.
+- **Where to see it:** the Actions tab of the repository.
 
 ### `requirements.txt`
 - **What:** the Python packages needed. `.venv/` is where they are installed, only for this project.

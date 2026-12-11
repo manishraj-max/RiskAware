@@ -93,5 +93,5 @@ The agent does not always win:
 - [x] LLM email reading with guardrails
 - [ ] Three-way comparison run and results reported
 - [x] Dashboard, API key, Docker
-- [ ] CI run on GitHub (workflow written, not yet run)
+- [x] CI on GitHub: tests and Docker build
 - [ ] Public deployment
