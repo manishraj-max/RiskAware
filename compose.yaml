@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://riskaware:riskaware@db:5432/riskaware
+      # Local default only. Set your own value before running this anywhere else.
+      RISKAWARE_API_KEY: ${RISKAWARE_API_KEY:-local-dev-key}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      # Local development only. Reachable from this computer only (127.0.0.1).
+      POSTGRES_USER: riskaware
+      POSTGRES_PASSWORD: riskaware
+      POSTGRES_DB: riskaware
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "riskaware"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  dbdata:

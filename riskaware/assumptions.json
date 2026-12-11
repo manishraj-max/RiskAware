@@ -1,0 +1,20 @@
+{
+  "_note": "Every value here is ASSUMED (a placeholder, not measured data). Amounts are in INR.",
+  "priors": {"genuine": 0.97, "spoofed": 0.02, "compromised": 0.01},
+  "recent_change_multiplier": 3,
+  "likelihoods": {
+    "ifsc_mismatch":   {"genuine": 0.03, "spoofed": 0.50, "compromised": 0.50},
+    "contact_changed": {"genuine": 0.05, "spoofed": 0.40, "compromised": 0.40},
+    "urgent_tone":     {"genuine": 0.10, "spoofed": 0.60, "compromised": 0.30},
+    "auth_failed":     {"genuine": 0.02, "spoofed": 0.80, "compromised": 0.02},
+    "logo_matches":    {"genuine": 0.95, "spoofed": 0.95, "compromised": 0.95}
+  },
+  "costs": {
+    "callback": 100,
+    "delay": 500,
+    "wrong_reject": 2500,
+    "compromise_delay": 0
+  },
+  "callback_catch_rate": {"spoofed": 0.95, "compromised": 0.90},
+  "human_approval_above": 2500000
+}
